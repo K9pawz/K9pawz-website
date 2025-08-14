@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>K9Pawz — Performance Pet Apparel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Performance pet apparel: breathable jerseys, winter jackets, festive looks. Premium fits for dogs & cats." />
+
+  <!-- Core Web Vitals: connections first -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="//fonts.googleapis.com">
+  <link rel="dns-prefetch" href="//fonts.gstatic.com">
+  <link rel="dns-prefetch" href="//www.youtube.com">
+  <link rel="dns-prefetch" href="//i.ytimg.com">
+
+  <!-- Inter with font-display swap -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#ffffff; --ink:#0b0d12; --muted:#6b7280; --line:#e5e7eb;
+      --card:#f8fafc; --accent:#111827;
+      --radius:16px; --shadow:0 20px 50px rgba(2,6,23,.10);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,Segoe UI,Roboto,Arial}
+    img{display:block;max-width:100%;height:auto}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;font-weight:800;border-radius:999px;border:1px solid #111;background:#111;color:#fff;transition:transform .06s ease, box-shadow .15s ease}
+    .btn:active{transform:translateY(1px)}
+    .btn.ghost{background:#fff;color:#111;border:1px solid #111}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:999px;background:#e9f9ef;color:#0f8a3b;font-weight:800;font-size:12px;border:1px solid #bfe8cb}
+    .pill{background:#111;color:#fff;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:800}
+
+    /* Topbar */
+    .top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px}
+    .brand img{width:32px;height:32px;border-radius:8px;object-fit:cover}
+    .menu{display:flex;align-items:center;gap:20px}
+    .menu a{font-weight:800}
+    .right{display:flex;align-items:center;gap:10px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:stretch;padding:22px 0 26px}
+    @media (max-width:1024px){.hero{grid-template-columns:1fr}}
+    .heroLeft{position:relative;overflow:hidden;border-radius:20px}
+    .heroLeft img{width:100%;height:540px;object-fit:cover;border-radius:20px}
+    .heroOverlay{position:absolute;inset:0;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 100%);padding:22px}
+    .heroText{color:#fff}
+    .heroText h1{margin:0 0 6px;font-size:40px;line-height:1.1;letter-spacing:-.5px}
+    .heroText p{margin:0 0 12px;color:#e5e7eb}
+    .heroCtas{display:flex;gap:10px;flex-wrap:wrap}
+
+    .heroRight{display:flex;flex-direction:column;gap:16px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+    .cardPad{padding:18px}
+
+    /* Tiles */
+    .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.tiles{grid-template-columns:1fr}}
+    .tile{position:relative;border-radius:16px;overflow:hidden;background:#f3f4f6}
+    .tile img{width:100%;height:220px;object-fit:cover;transform:scale(1);transition:transform .4s ease}
+    .tile:hover img{transform:scale(1.03)}
+    .tile .label{position:absolute;left:12px;bottom:12px;background:rgba(17,24,39,.82);color:#fff;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(4px);padding:6px 10px;border-radius:999px;font-weight:800}
+
+    /* Product grid */
+    .section{padding:10px 0 30px}
+    .section h2{margin:6px 0 14px;font-size:24px}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    @media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:480px){.grid{grid-template-columns:1fr}}
+    .pCard{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s ease, box-shadow .2s ease}
+    .pCard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+    .pMedia{position:relative;aspect-ratio:3/4;background:#f3f4f6;display:grid;place-items:center}
+    .pMedia img{width:100%;height:100%;object-fit:cover}
+    .pBadge{position:absolute;left:10px;top:10px}
+    .pBody{padding:14px}
+    .pName{margin:0 0 8px;font-weight:800}
+    .pMeta{display:flex;justify-content:space-between;align-items:center}
+    .price{display:flex;align-items:baseline;gap:8px}
+    .now{font-weight:900}
+    .mrp{text-decoration:line-through;color:#9ca3af;font-size:13px}
+    .actions{display:flex;gap:8px;margin-top:12px}
+    .iconBtn{flex:1;display:inline-flex;align-items:center;justify-content:center;padding:10px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:800}
+    .iconBtn.primary{background:#111;color:#fff;border-color:#111}
+
+    /* Lookbook + Video */
+    .look{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media (max-width:900px){.look{grid-template-columns:1fr}}
+    .look img{height:320px;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+    .video{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000}
+    .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+    /* Footer */
+    footer{border-top:1px solid var(--line);margin-top:24px}
+    .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:16px;padding:22px 0}
+    @media (max-width:900px){.foot{grid-template-columns:1fr 1fr}}
+    .small{color:#6b7280;font-size:13px}
+    .social{display:flex;gap:12px;align-items:center}
+    .social a{border:1px solid var(--line);padding:8px;border-radius:12px}
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="top">
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <img src="https://i.postimg.cc/Ls11ycDk/Chicago.avif" alt="K9Pawz logo" width="32" height="32" fetchpriority="low" loading="lazy" decoding="async" />
+        <span>K9Pawz</span>
+      </a>
+      <div class="menu">
+        <a href="#collections">Collections</a>
+        <a href="#new">New</a>
+        <a href="#video">Video</a>
+      </div>
+      <div class="right">
+        <a class="btn ghost" href="https://www.k9pawz.store/cart" target="_blank" rel="noopener">Cart</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="wrap hero">
+    <div class="heroLeft">
+      <!-- Lifestyle hero (not product image) -->
+      <img
+        src="https://images.unsplash.com/photo-1732314701803-0f998f2a0fc5?q=80&w=2000&auto=format&fit=crop"
+        alt="Happy dog running outdoors"
+        width="2000" height="1080"
+        fetchpriority="high" decoding="async" />
+      <div class="heroOverlay">
+        <div class="heroText">
+          <div class="badge">NEW SS25 • Breathable Mesh</div>
+          <h1>Built for Play.<br>Made for Style.</h1>
+          <p>Pro-level comfort for dogs & cats. From court-inspired jerseys to winter warmers.</p>
+          <div class="heroCtas">
+            <a class="btn" href="#shop">Shop Now</a>
+            <a class="btn ghost" href="#collections">Explore Collections</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Tiles + Video -->
+    <div class="heroRight">
+      <div class="card">
+        <div class="cardPad">
+          <h3 style="margin:0 0 10px">Drop of the Week</h3>
+          <div class="tiles" id="collections">
+            <!-- Lifestyle tiles (not product images) -->
+            <a class="tile" href="#shop" aria-label="Summer Mesh">
+              <img src="https://images.unsplash.com/photo-1705147406699-26bfb0a6921b?q=80&w=1200&auto=format&fit=crop"
+                   alt="Dog in breathable mesh vibe" width="1200" height="800" loading="lazy" decoding="async">
+              <span class="label">Summer Mesh</span>
+            </a>
+            <a class="tile" href="#shop" aria-label="Festive">
+              <img src="https://images.unsplash.com/photo-1734106475340-2d3f6a4a0639?q=80&w=1200&auto=format&fit=crop"
+                   alt="Festive dog outfit" width="1200" height="800" loading="lazy" decoding="async">
+              <span class="label">Festive</span>
+            </a>
+            <a class="tile" href="#shop" aria-label="Winter Heat">
+              <img src="https://images.unsplash.com/photo-1704916452581-7f0b1c1a2d60?q=80&w=1200&auto=format&fit=crop"
+                   alt="Dog in warm winter jacket" width="1200" height="800" loading="lazy" decoding="async">
+              <span class="label">Winter Heat</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="video">
+        <div class="cardPad">
+          <h3 style="margin:0 0 10px">60-second Look</h3>
+          <div class="video">
+            <iframe
+              src="https://www.youtube.com/embed/t0GmWMOSthw"
+              title="K9Pawz — Lookbook"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="wrap section" id="shop">
+    <h2 id="new">New In</h2>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </div>
+
+  <!-- Lookbook (lifestyle only; product images unchanged elsewhere) -->
+  <div class="wrap section">
+    <div class="look">
+      <img src="https://images.unsplash.com/photo-1705439552942-6e2e2f3e1a2b?q=80&w=1600&auto=format&fit=crop"
+           alt="Lookbook scene 1" width="1600" height="1067" loading="lazy" decoding="async">
+      <img src="https://images.unsplash.com/photo-1671112197761-9c0b006a0b0d?q=80&w=1600&auto=format&fit=crop"
+           alt="Lookbook scene 2" width="1600" height="1067" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <div class="brand" style="margin-bottom:8px">
+          <img src="https://i.postimg.cc/Ls11ycDk/Chicago.avif" alt="" width="32" height="32" loading="lazy" decoding="async"><b>K9Pawz</b>
+        </div>
+        <div class="small">Performance apparel for pets. Thoughtful fits, premium fabrics, built for India.</div>
+        <div class="social" style="margin-top:10px">
+          <a href="https://wa.me/message/" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+          <a href="https://www.instagram.com/k9pawz" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="mailto:hello@k9pawz.store" aria-label="Email">✉</a>
+        </div>
+      </div>
+      <div>
+        <b>Shop</b>
+        <div><a href="#shop">New In</a></div>
+        <div><a href="#collections">Collections</a></div>
+        <div><a href="https://www.k9pawz.store/cart" target="_blank" rel="noopener">Cart</a></div>
+      </div>
+      <div>
+        <b>Help</b>
+        <div><a href="#">Size Guide</a></div>
+        <div><a href="#">Shipping & Returns</a></div>
+        <div><a href="#">Contact</a></div>
+      </div>
+      <div>
+        <b>Legal</b>
+        <div><a href="#">Privacy</a></div>
+        <div><a href="#">Terms</a></div>
+        <div class="small" style="margin-top:8px">© 2025 K9Pawz</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // IMPORTANT: product images are unchanged (your existing card images).
+    // Only the links point to your Wix product pages.
+
+    const PRODUCTS = [
+      {name:"Black K9 Pawz Pet Water Bottle", img:"https://i.postimg.cc/j5Ldr4T4/Bottle-black.png", price:"₹1,599", mrp:"₹1,999", url:"https://www.k9pawz.store/product-page/k9-pawz-water-bottle-black", badge:"HOT"},
+      {name:"Icy Blue Pet Water Bottle", img:"https://i.postimg.cc/j5Ldr4T4/Bottle-black.png", price:"₹1,519.05", mrp:"₹1,599", url:"https://www.k9pawz.store/product-page/k9-pawz-water-bottle-icy-blue", badge:"SALE"},
+      {name:"Green K9 Pawz Pet Water Bottle", img:"https://i.postimg.cc/j5Ldr4T4/Bottle-black.png", price:"₹1,599", mrp:"₹1,999", url:"https://www.k9pawz.store/product-page/k9-pawz-water-bottle-green", badge:"NEW"},
+      {name:"Olive Green Pet Water Bottle", img:"https://i.postimg.cc/j5Ldr4T4/Bottle-black.png", price:"₹1,599", mrp:"₹1,999", url:"https://www.k9pawz.store/product-page/k9-pawz-water-bottle-olive-green", badge:"TREND"},
+      {name:"Red Bulls 23 Sports Sweater", img:"https://i.postimg.cc/przv4B76/Marron-Red-23.avif", price:"₹599", mrp:"₹1,199", url:"https://www.k9pawz.store/product-page/sweater-bulls-23-red-2", badge:"WINTER"},
+      {name:"Blue Chicago 23 Fan Tee", img:"https://i.postimg.cc/pXjTDW1Z/file5.jpg", price:"₹499", mrp:"₹899", url:"https://www.k9pawz.store/product-page/t-shirt-chicago-23-blue-2", badge:"SPORTS"},
+      {name:"Boston 11 Green Team T-Shirt", img:"https://i.postimg.cc/CxjRVhG1/17.jpg", price:"₹499", mrp:"₹899", url:"https://www.k9pawz.store/product-page/t-shirt-boston-11-green-2", badge:"SPORTS"},
+      {name:"Yellow Lakers 24 Fan T-Shirt", img:"https://i.postimg.cc/FsTPVvdY/file2.jpg", price:"₹499", mrp:"₹899", url:"https://www.k9pawz.store/product-page/t-shirt-lakers-24-yellow-2", badge:"SUMMER"}
+    ];
+
+    const grid = document.getElementById('grid');
+
+    function money(n){return n}
+
+    function render(){
+      grid.innerHTML = PRODUCTS.map((p,i)=>`
+        <article class="pCard">
+          <a class="pMedia" href="${p.url}" target="_blank" rel="noopener">
+            <img src="${p.img}" alt="${p.name}"
+                 width="800" height="1067"
+                 ${i<2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+            <span class="pBadge"><span class="pill">${p.badge||'NEW'}</span></span>
+          </a>
+          <div class="pBody">
+            <h3 class="pName">${p.name}</h3>
+            <div class="pMeta">
+              <div class="price"><span class="now">${money(p.price)}</span> <span class="mrp">${money(p.mrp)}</span></div>
+              <a href="${p.url}" class="small" target="_blank" rel="noopener">View</a>
+            </div>
+            <div class="actions">
+              <a class="iconBtn primary" href="${p.url}" target="_blank" rel="noopener">Buy Now</a>
+              <a class="iconBtn" href="https://wa.me/?text=${encodeURIComponent('Check this out: ' + p.name + ' ' + p.url)}" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+    render();
+  </script>
+</body>
+</html>
